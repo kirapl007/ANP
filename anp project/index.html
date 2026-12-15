@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Сайт-портфолио танцевальной команды ANP project под руководством Артёма Нефедова и Павловской Киры.">
+    <meta name="keywords" content="ANP project, танцы, VOLGA CHAMP, SWAGLAND, WORLD OF DANCE">
+    <meta property="og:title" content="ANP project — танцевальная команда">
+    <meta property="og:description" content="Портфолио команды ANP project: VOLGA CHAMP, TOK$IS, SWAGLAND, WORLD OF DANCE.">
+    <title>ANP project - танцевальная команда</title>
+    <link rel="icon" href="images/logo.jpg" type="image/jpeg">
+    <link rel="stylesheet" href="css/style.css">
+    <script defer src="js/script.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container header__inner">
+            <a href="#" class="logo">ANP project</a>
+            <nav aria-label="Основная навигация">
+                <ul class="nav">
+                    <li><a href="#about">О команде</a></li>
+                    <li><a href="#projects">Выступления</a></li>
+                    <li><a href="#table">Таблица</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </nav>
+            <button id="theme-toggle" class="theme-btn" type="button">Тёмная тема</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+    <div class="container hero__inner">
+        <div class="hero__text">
+            <p class="subtitle">Танцевальная команда</p>
+            <h1>ANP project - танец, который объединяет</h1>
+            <p class="hero__desc">Команда под руководством Артёма Нефедова и Павловской Киры. За прошлый сезон: VOLGA CHAMP, TOK$IS (Москва), SWAGLAND (Санкт-Петербург) и WORLD OF DANCE (Турция).</p>
+            <a href="#contact" class="btn btn--primary">Обсудить выступление</a>
+        </div>
+
+        <div class="avatars">
+            <figure class="avatar-card">
+                <img src="images/avatar.jpg" alt="Участник команды ANP project" class="hero__avatar" loading="lazy">
+                <figcaption>Павловская Кира</figcaption>
+            </figure>
+            <figure class="avatar-card">
+                <img src="images/avatar2.jpg" alt="Артём Нефедов, руководитель команды ANP project" class="hero__avatar" loading="lazy">
+                <figcaption>Артём Нефедов</figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
+
+        <section id="about" class="section">
+            <div class="container">
+                <h2>О команде</h2>
+                <p>ANP project - танцевальный коллектив. В сезоне 2025–2026 мы выступали на крупных площадках и фестивалях.</p>
+                <ul class="facts">
+                    <li>Руководители: Артём Нефедов и Павловская Кира</li>
+                    <li>География: Нижний Новгород, Москва, Санкт-Петербург, Турция</li>
+                    <li>Ключевые события: VOLGA CHAMP, TOK$IS, SWAGLAND, WORLD OF DANCE</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="projects" class="section">
+            <div class="container">
+                <h2>Наши выступления</h2>
+                <div class="controls">
+                    <input type="text" id="search" placeholder="Поиск по названию..." aria-label="Поиск выступлений">
+                    <select id="filter-city" aria-label="Фильтр по городу">
+                        <option value="all">Все города</option>
+                        <option value="Нижний Новгород">Нижний Новгород</option>
+                        <option value="Москва">Москва</option>
+                        <option value="Санкт-Петербург">Санкт-Петербург</option>
+                        <option value="Турция">Турция</option>
+                    </select>
+                </div>
+
+                <div id="projects-grid" class="grid"></div>
+
+                <form id="add-form" class="form" novalidate>
+                    <h3>Добавить выступление</h3>
+                    <div class="form-group">
+                        <label for="title">Название</label>
+                        <input id="title" name="title" type="text" placeholder="Например: Кубок города" required minlength="2">
+                    </div>
+                    <div class="form-group">
+                        <label for="city">Город</label>
+                        <select id="city" name="city" required>
+                            <option value="Нижний Новгород">Нижний Новгород</option>
+                            <option value="Москва">Москва</option>
+                            <option value="Санкт-Петербург">Санкт-Петербург</option>
+                            <option value="Турция">Турция</option>
+                            <option value="Другой">Другой</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="desc">Описание</label>
+                        <textarea id="desc" name="desc" placeholder="Что было на мероприятии" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="photo">Ссылка на фото (URL)</label>
+                        <input id="photo" name="photo" type="url" placeholder="https://example.com/photo.jpg" required>
+                    </div>
+                    <button type="submit" class="btn btn--primary" id="submit-btn" disabled>Добавить</button>
+                    <p class="form-msg" id="form-msg" role="alert"></p>
+                </form>
+            </div>
+        </section>
+
+        <section id="table" class="section">
+            <div class="container">
+                <h2>Статистика выступлений</h2>
+                <table class="stats-table">
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                            <th>Город</th>
+                            <th>Мероприятие</th>
+                            <th>Сезон</th>
+                            <th>Фото</th>
+                            <th>Статус</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Нижний Новгород</td>
+                            <td>VOLGA CHAMP</td>
+                            <td>Зима 2026</td>
+                            <td>1</td>
+                            <td><button class="row-btn" type="button">Показать</button></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Москва</td>
+                            <td>TOK$IS</td>
+                            <td>2026</td>
+                            <td>1</td>
+                            <td><button class="row-btn" type="button">Показать</button></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Москва</td>
+                            <td>TOK$IS (второй выход)</td>
+                            <td>2026</td>
+                            <td>1</td>
+                            <td><button class="row-btn" type="button">Показать</button></td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Санкт-Петербург</td>
+                            <td>SWAGLAND</td>
+                            <td>2026</td>
+                            <td>1</td>
+                            <td><button class="row-btn" type="button">Показать</button></td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>Турция</td>
+                            <td>WORLD OF DANCE</td>
+                            <td>Весна 2026</td>
+                            <td>1</td>
+                            <td><button class="row-btn" type="button">Показать</button></td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="4">Всего выступлений</td>
+                            <td colspan="2">5</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <div class="container">
+                <h2>Обсудим мероприятие</h2>
+                <form id="contact-form" class="form" novalidate>
+                    <div class="form-group">
+                        <label for="name">Имя</label>
+                        <input id="name" name="name" type="text" placeholder="Ваше имя" required minlength="2">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" placeholder="example@mail.ru" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="type">Тип мероприятия</label>
+                        <select id="type" name="type">
+                            <option value="Шоу">Шоу</option>
+                            <option value="Форум">Форум</option>
+                            <option value="Другое">Другое</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><input type="checkbox" id="agree" required> Согласен на обработку данных</label>
+                    </div>
+                    <button type="submit" class="btn btn--primary">Отправить</button>
+                    <p class="form-msg" id="contact-msg" role="alert"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 ANP project. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <div id="modal" class="modal" hidden>
+        <div class="modal__content">
+            <button id="modal-close" class="modal__close" type="button">×</button>
+            <img id="modal-img" src="" alt="Фото выступления" loading="lazy">
+            <h3 id="modal-title"></h3>
+            <p id="modal-desc"></p>
+        </div>
+    </div>
+</body>
+</html>
