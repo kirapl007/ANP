@@ -1,39 +1,9 @@
 const defaultProjects = [
-    {
-        id: 1,
-        title: "VOLGA CHAMP",
-        city: "Нижний Новгород",
-        desc: "Зимний чемпионат, сезон 2026.",
-        img: "images/dance1.jpg"
-    },
-    {
-        id: 2,
-        title: "TOK$IS — концерт в Москве",
-        city: "Москва",
-        desc: "Выступление на концерте TOK$IS, Москва.",
-        img: "images/dance2.jpg"
-    },
-    {
-        id: 3,
-        title: "TOK$IS — второй выход",
-        city: "Москва",
-        desc: "Ещё один номер на концерте TOK$IS в Москве.",
-        img: "images/dance3.jpg"
-    },
-    {
-        id: 4,
-        title: "SWAGLAND в Питере",
-        city: "Санкт-Петербург",
-        desc: "Выступление на фестивале SWAGLAND, Санкт-Петербург.",
-        img: "images/dance4.jpg"
-    },
-    {
-        id: 5,
-        title: "WORLD OF DANCE — Турция",
-        city: "Турция",
-        desc: "Международное выступление, весна 2026.",
-        img: "images/dance5.jpg"
-    }
+    { id: 1, title: "VOLGA CHAMP", city: "Нижний Новгород", desc: "Зимний чемпионат, сезон 2026.", img: "images/dance1.jpg" },
+    { id: 2, title: "TOK$IS — концерт в Москве", city: "Москва", desc: "Выступление на концерте TOK$IS, Москва.", img: "images/dance2.jpg" },
+    { id: 3, title: "TOK$IS — второй выход", city: "Москва", desc: "Ещё один номер на концерте TOK$IS в Москве.", img: "images/dance3.jpg" },
+    { id: 4, title: "SWAGLAND в Питере", city: "Санкт-Петербург", desc: "Выступление на фестивале SWAGLAND, Санкт-Петербург.", img: "images/dance4.jpg" },
+    { id: 5, title: "WORLD OF DANCE — Турция", city: "Турция", desc: "Международное выступление, весна 2026.", img: "images/dance5.jpg" }
 ];
 
 let projects = [...defaultProjects];
@@ -75,6 +45,7 @@ function renderCards(list) {
 
         const delBtn = document.createElement('button');
         delBtn.classList.add('delete-card');
+        delBtn.type = 'button';
         delBtn.textContent = '×';
         delBtn.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -111,7 +82,12 @@ function filterAndRender() {
     renderCards(filtered);
 }
 
+// input - живой поиск
 searchInput.addEventListener('input', filterAndRender);
+// keydown - поиск по нажатию Enter
+searchInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') filterAndRender();
+});
 filterCity.addEventListener('change', filterAndRender);
 
 function validateAddForm() {
@@ -133,30 +109,24 @@ addForm.addEventListener('submit', (e) => {
     if (!title || !desc || !photo) {
         formMsg.textContent = "Заполните все поля!";
         formMsg.className = "form-msg error";
-        return;
+    } else {
+        const newProject = { id: Date.now(), title, city, desc, img: photo };
+        projects.push(newProject);
+        filterAndRender();
+        addForm.reset();
+        validateAddForm();
+        formMsg.textContent = "Карточка добавлена!";
+        formMsg.className = "form-msg success";
     }
-
-    const newProject = {
-        id: Date.now(),
-        title,
-        city,
-        desc,
-        img: photo
-    };
-
-    projects.push(newProject);
-    filterAndRender();
-    addForm.reset();
-    validateAddForm();
-    formMsg.textContent = "Карточка добавлена!";
-    formMsg.className = "form-msg success";
 });
 
 themeToggle.addEventListener('click', () => {
     document.body.classList.toggle('dark-theme');
-    themeToggle.textContent = document.body.classList.contains('dark-theme')
-        ? 'Светлая тема'
-        : 'Тёмная тема';
+    if (document.body.classList.contains('dark-theme')) {
+        themeToggle.textContent = 'Светлая тема';
+    } else {
+        themeToggle.textContent = 'Тёмная тема';
+    }
 });
 
 modalClose.addEventListener('click', () => modal.hidden = true);
@@ -177,8 +147,36 @@ document.querySelectorAll('.stats-table tbody tr').forEach(row => {
 document.querySelectorAll('.row-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {
         e.stopPropagation();
-        btn.textContent = btn.textContent === 'Показать' ? 'Скрыть' : 'Показать';
+        if (btn.textContent === 'Показать') {
+            btn.textContent = 'Скрыть';
+        } else {
+            btn.textContent = 'Показать';
+        }
     });
 });
+
+// Валидация контактной формы
+const contactForm = document.getElementById('contact-form');
+const contactMsg = document.getElementById('contact-msg');
+const contactSubmit = document.getElementById('contact-submit');
+
+if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const agree = document.getElementById('agree').checked;
+        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        if (name.length < 2 || !emailOk || !agree) {
+            contactMsg.textContent = "Проверьте поля: имя, email и согласие.";
+            contactMsg.className = "form-msg error";
+        } else {
+            contactMsg.textContent = "Сообщение отправлено!";
+            contactMsg.className = "form-msg success";
+            contactForm.reset();
+        }
+    });
+}
 
 filterAndRender();
